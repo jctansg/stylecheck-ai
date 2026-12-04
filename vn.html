@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="vn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+/* Apply the saved theme before first paint to avoid a flash. */
+try {
+  var saved = JSON.parse(localStorage.getItem('stylecheck-ai') || 'null');
+  if (saved && saved.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+} catch (e) {}
+</script>
+<title>StyleCheck AI — trình kiểm tra phong cách AI</title>
+<meta name="description" content="Tải ảnh toàn thân lên để nhận đánh giá thẳng thắn về phối màu, độ vừa, dịp mặc và điểm cần sửa — rồi so sánh hai bộ đồ và giữ lại bộ đẹp hơn. Dùng endpoint AI tương thích OpenAI của riêng bạn.">
+<meta name="keywords" content="AI outfit check, style checker, fashion AI, colour coordination, occasion outfits, compare outfits, BYOK AI">
+<meta name="author" content="AIKit">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" id="themeColor" content="#f6f1e8">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://jctansg.github.io/stylecheck-ai/vn.html">
+<link rel="alternate" hreflang="en" href="https://jctansg.github.io/stylecheck-ai/">
+<link rel="alternate" hreflang="zh" href="https://jctansg.github.io/stylecheck-ai/zh.html">
+<link rel="alternate" hreflang="hi" href="https://jctansg.github.io/stylecheck-ai/hi.html">
+<link rel="alternate" hreflang="es" href="https://jctansg.github.io/stylecheck-ai/es.html">
+<link rel="alternate" hreflang="fr" href="https://jctansg.github.io/stylecheck-ai/fr.html">
+<link rel="alternate" hreflang="id" href="https://jctansg.github.io/stylecheck-ai/id.html">
+<link rel="alternate" hreflang="pt" href="https://jctansg.github.io/stylecheck-ai/pt.html">
+<link rel="alternate" hreflang="ru" href="https://jctansg.github.io/stylecheck-ai/ru.html">
+<link rel="alternate" hreflang="ar" href="https://jctansg.github.io/stylecheck-ai/ar.html">
+<link rel="alternate" hreflang="ja" href="https://jctansg.github.io/stylecheck-ai/ja.html">
+<link rel="alternate" hreflang="ko" href="https://jctansg.github.io/stylecheck-ai/ko.html">
+<link rel="alternate" hreflang="vn" href="https://jctansg.github.io/stylecheck-ai/vn.html">
+<link rel="alternate" hreflang="x-default" href="https://jctansg.github.io/stylecheck-ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jctansg.github.io/stylecheck-ai/vn.html">
+<meta property="og:title" content="StyleCheck AI — trình kiểm tra phong cách AI">
+<meta property="og:description" content="Tải ảnh toàn thân lên để nhận đánh giá thẳng thắn về phối màu, độ vừa, dịp mặc và điểm cần sửa — rồi so sánh hai bộ đồ và giữ lại bộ đẹp hơn. Dùng endpoint AI tương thích OpenAI của riêng bạn.">
+<meta property="og:site_name" content="AIKit">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://jctansg.github.io/stylecheck-ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="StyleCheck AI — AI outfit feedback, comparison and style profile.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StyleCheck AI — trình kiểm tra phong cách AI">
+<meta name="twitter:description" content="Tải ảnh toàn thân lên để nhận đánh giá thẳng thắn về phối màu, độ vừa, dịp mặc và điểm cần sửa — rồi so sánh hai bộ đồ và giữ lại bộ đẹp hơn. Dùng endpoint AI tương thích OpenAI của riêng bạn.">
+<meta name="twitter:image" content="https://jctansg.github.io/stylecheck-ai/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "url": "https://jctansg.github.io/stylecheck-ai/",
+  "inLanguage": "vn",
+  "name": "StyleCheck AI",
+  "description": "Upload a full-body photo for an honest AI read on colour harmony, fit, occasion match and what to change — then compare two outfits side by side and keep the winners. Bring your own OpenAI-compatible AI endpoint.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Outfit analysis: colour harmony, fit, occasion match and coherence with an overall score",
+    "Actionable improvements, positives and alternative suggestions",
+    "Side-by-side comparison of two outfits for the same occasion",
+    "Occasion picker including a custom 'Other' occasion, plus optional live weather",
+    "Wardrobe that saves looks and learns your style profile",
+    "Photo overlays: garments, palette and score badges",
+    "Bring your own OpenAI-compatible vision endpoint",
+    "Private by default — photos go only to your endpoint"
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="bar">
+    <button class="brand" id="brandHome" type="button" title="StyleCheck AI" aria-label="StyleCheck AI">
+      <span class="sigil" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.2a1.7 1.7 0 1 1 1.7-1.7c0 1-.8 1.5-1.7 1.9L4.5 12v5.2l3.2 2.3 4.3-2.3 4.3 2.3 3.2-2.3V12z"/><path d="M12 7.2l7.5 4.8"/></svg>
+      </span>
+      <span>
+        <span class="brandName">StyleCheck AI</span>
+      </span>
+    </button>
+    <div class="barRight">
+      <button class="statusPill" id="statusPill" type="button" title="Open AI settings" data-i18n-attr="title:status.openSettings">
+        <i></i><span id="statusText" data-i18n="status.noEndpoint">No endpoint</span>
+      </button>
+      <button class="btn primary connectBtn" id="connectBtn" type="button" hidden>
+        <svg class="connectIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+        <span data-i18n="connect.btn">Connect your AI</span>
+      </button>
+      <button class="shareBtn" id="shareBtn" type="button" aria-label="Share" title="Share" data-i18n-attr="aria-label:nav.share;title:nav.share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span class="shareTxt" data-i18n="nav.share">Share</span>
+      </button>
+      <button class="iconBtn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme" data-i18n-attr="aria-label:theme.toggle;title:theme.toggle">
+        <svg class="iconSun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4L7 7M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="iconMoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="iconBtn" id="settingsBtn" type="button" aria-label="AI settings" title="AI settings" data-i18n-attr="aria-label:settings.aria;title:settings.aria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+      </button>
+<div class="lang-select" id="langSelect">
+        <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+          <span class="lang-full">English</span><span class="lang-code">EN</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu" role="listbox" hidden>
+          <li data-value="index.html" data-code="EN" data-full="English" aria-selected="true">English</li>
+          <li data-value="zh.html" data-code="中文" data-full="简体中文">简体中文</li>
+          <li data-value="hi.html" data-code="हि" data-full="हिन्दी">हिन्दी</li>
+          <li data-value="es.html" data-code="ES" data-full="Español">Español</li>
+          <li data-value="fr.html" data-code="FR" data-full="Français">Français</li>
+          <li data-value="id.html" data-code="ID" data-full="Bahasa Indonesia">Bahasa Indonesia</li>
+          <li data-value="pt.html" data-code="PT" data-full="Português">Português</li>
+          <li data-value="ru.html" data-code="RU" data-full="Русский">Русский</li>
+          <li data-value="ar.html" data-code="ع" data-full="العربية">العربية</li>
+          <li data-value="ja.html" data-code="日" data-full="日本語">日本語</li>
+          <li data-value="ko.html" data-code="한" data-full="한국어">한국어</li>
+          <li data-value="vn.html" data-code="VI" data-full="Tiếng Việt">Tiếng Việt</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page">
+    <div class="pageHead">
+      <div>
+        <h1><span data-i18n="hero.h1a">Know the outfit works</span> <em><span data-i18n="hero.h1b">before</span></em> <span data-i18n="hero.h1c">you leave.</span></h1>
+        <p class="lede" data-i18n="hero.lede">One full-body photo gets you an honest read on colour harmony, fit, occasion match and what to change — then compare options and keep the winners.</p>
+      </div>
+    </div>
+
+    <div class="modeTabs" id="modeTabs" role="tablist" aria-label="Mode" data-i18n-attr="aria-label:tabs.aria">
+      <button type="button" role="tab" data-view="check" aria-selected="true" id="tabCheck">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.4"/><circle cx="9" cy="10" r="1.6"/><path d="M3.8 17.4 9 13l3.4 2.8 2.8-2.2 5 4.2"/></svg>
+        <span data-i18n="tabs.check">Check a look</span>
+      </button>
+      <button type="button" role="tab" data-view="compare" aria-selected="false" id="tabCompare">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 8h5M15 8h5"/><path d="M6.5 8 4 12.5h5zM17.5 8 15 12.5h5z"/></svg>
+        <span data-i18n="tabs.compare">Compare</span>
+      </button>
+      <button type="button" role="tab" data-view="wardrobe" aria-selected="false" id="tabWardrobe">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+        <span data-i18n="tabs.wardrobe">Wardrobe</span>
+      </button>
+    </div>
+
+    <!-- ============ CHECK ============ -->
+    <section class="checkGrid" id="viewCheck" aria-label="Check an outfit" data-i18n-attr="aria-label:check.aria">
+      <div class="col">
+        <section class="card stageCard">
+          <div class="stageTop">
+            <span class="lbl"><i></i><span data-i18n="shot.photo">Outfit photo</span></span>
+            <div class="stageActions">
+              <button class="miniBtn" id="removeShotBtn" type="button" hidden data-i18n="shot.remove">Remove</button>
+              <button class="miniBtn" id="replaceBtn" type="button" hidden data-i18n="shot.replace">Replace</button>
+            </div>
+          </div>
+          <div class="stage" id="stage">
+            <img id="shot" alt="Your outfit photo" data-i18n-attr="alt:shot.alt">
+            <div class="stageGuide" aria-hidden="true">
+              <svg viewBox="0 0 300 400" preserveAspectRatio="none">
+                <path class="ln" d="M100 0v400M200 0v400M0 133h300M0 266h300"/>
+                <rect class="ln" x="42" y="26" width="216" height="348" rx="12"/>
+                <circle class="body" cx="150" cy="92" r="20"/>
+                <path class="body" d="M150 112v92M150 134l-30 34M150 134l30 34M150 204l-22 58M150 204l22 58"/>
+              </svg>
+            </div>
+            <div class="stageEmpty" id="stageEmpty">
+              <div class="shotIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3.5 8.4h3.1L8.2 5.6h7.6l1.6 2.8h3.1a1.3 1.3 0 0 1 1.3 1.3v8.2a1.3 1.3 0 0 1-1.3 1.3H3.5a1.3 1.3 0 0 1-1.3-1.3V9.7a1.3 1.3 0 0 1 1.3-1.3z"/><circle cx="12" cy="13.6" r="3.3"/></svg>
+              </div>
+              <h3 data-i18n="shot.emptyTitle">Add a full-body shot</h3>
+              <p data-i18n="shot.emptyDesc">Head to shoes in frame, 2–3 m back, even light. We read the clothes, never the person.</p>
+              <div class="stageBtns">
+                <button class="btn primary sm" id="cameraBtn" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.4h3.1L8.2 5.6h7.6l1.6 2.8h3.1a1.3 1.3 0 0 1 1.3 1.3v8.2a1.3 1.3 0 0 1-1.3 1.3H3.5a1.3 1.3 0 0 1-1.3-1.3V9.7a1.3 1.3 0 0 1 1.3-1.3z"/><circle cx="12" cy="13.6" r="3.3"/></svg>
+                  <span data-i18n="shot.take">Take photo</span>
+                </button>
+                <button class="btn ghost sm" id="uploadBtn" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5V4.8M7.5 9 12 4.5 16.5 9M4 16.5v3h16v-3"/></svg>
+                  <span data-i18n="shot.upload">Upload</span>
+                </button>
+              </div>
+            </div>
+            <div class="overlayBar" id="overlayBar" hidden>
+              <button class="ovChip" type="button" data-ov="garments" aria-pressed="true"><i></i><span data-i18n="ov.garments">Garments</span></button>
+              <button class="ovChip" type="button" data-ov="palette" aria-pressed="true"><i></i><span data-i18n="ov.palette">Palette</span></button>
+              <button class="ovChip" type="button" data-ov="rating" aria-pressed="true"><i></i><span data-i18n="ov.score">Score</span></button>
+            </div>
+            <div class="ratingBadge" id="ratingOverlay" hidden><b id="ratingOverlayVal">—</b><span data-i18n="ov.fitScore">Fit score</span></div>
+            <div class="ovPalette" id="ovPalette" hidden></div>
+            <div class="ovGarments" id="ovGarments" hidden></div>
+            <div class="analyzing" id="analyzing" hidden>
+              <div class="scanBox">
+                <p class="scanTitle" data-i18n="scan.title">Reading the look</p>
+                <p class="scanText" id="scanText" aria-live="polite" data-i18n="scan.step1">Spotting garments…</p>
+                <div class="scanBars" aria-hidden="true"><i></i><i></i><i></i></div>
+                <button class="miniBtn" id="scanStop" type="button" data-i18n="scan.stop">Stop</button>
+              </div>
+            </div>
+          </div>
+          <div class="stageFoot">
+            <span class="hint2" id="stageHint" data-i18n="shot.formats">JPEG or PNG · resized on your device</span>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="col">
+        <section class="card guideCard" id="guideCard">
+          <div class="guideHead">
+            <h2 data-i18n="guide.title">Get the shot right</h2>
+            <span class="headRight">
+              <span class="lbl" data-i18n="guide.count">4 checks</span>
+              <button class="accToggle" id="guideToggle" type="button" aria-expanded="true" aria-controls="guideBody" data-i18n-attr="aria-label:acc.collapseGuide" aria-label="Collapse shot guide">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </span>
+          </div>
+          <div class="guideBody" id="guideBody">
+          <ul class="guideList">
+            <li><span class="guideNum">01</span><span><b data-i18n="guide.i1b">Whole outfit in frame.</b> <span data-i18n="guide.i1d">Head to shoes, feet visible, camera at chest height.</span></span></li>
+            <li><span class="guideNum">02</span><span><b data-i18n="guide.i2b">2–3 m back.</b> <span data-i18n="guide.i2d">Stand upright, arms relaxed, so the silhouette reads true.</span></span></li>
+            <li><span class="guideNum">03</span><span><b data-i18n="guide.i3b">Even light.</b> <span data-i18n="guide.i3d">Face a window or use room light — avoid hard backlight and flash.</span></span></li>
+            <li><span class="guideNum">04</span><span><b data-i18n="guide.i4b">Plain background.</b> <span data-i18n="guide.i4d">A bare wall beats a cluttered room or a mirror selfie.</span></span></li>
+          </ul>
+          </div>
+        </section>
+
+        <section class="card setupCard">
+          <div class="setupHead">
+            <h2 data-i18n="setup.title">What's the occasion?</h2>
+            <span class="headRight">
+              <span class="lbl" id="occasionLabel">Casual</span>
+              <button class="accToggle" id="setupToggle" type="button" aria-expanded="true" aria-controls="setupBody" data-i18n-attr="aria-label:acc.collapseSetup" aria-label="Collapse occasion and weather">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </span>
+          </div>
+          <div class="setupBody" id="setupBody">
+          <div class="occasionGrid" id="occasionGrid" role="radiogroup" aria-label="Occasion" data-i18n-attr="aria-label:setup.occAria">
+            <button class="occasion" type="button" role="radio" data-occasion="casual" aria-checked="true" title="Everyday" data-i18n-attr="title:occ.casual.tip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 4 7l2 4 2-1v9h8v-9l2 1 2-4-4.5-2.5A3.4 3.4 0 0 1 12 6.6a3.4 3.4 0 0 1-3.5-2.1z"/></svg>
+              <span data-i18n="occ.casual.label">Casual</span>
+            </button>
+            <button class="occasion" type="button" role="radio" data-occasion="business" aria-checked="false" title="Work" data-i18n-attr="title:occ.business.tip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V5.8a1.3 1.3 0 0 1 1.3-1.3h3.4A1.3 1.3 0 0 1 15 5.8v1.7M3 12.5h18"/></svg>
+              <span data-i18n="occ.business.label">Business</span>
+            </button>
+            <button class="occasion" type="button" role="radio" data-occasion="date" aria-checked="false" title="Date" data-i18n-attr="title:occ.date.tip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.6-7.2-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.2 3C19.2 15.4 12 20 12 20z"/></svg>
+              <span data-i18n="occ.date.label">Date</span>
+            </button>
+            <button class="occasion" type="button" role="radio" data-occasion="formal" aria-checked="false" title="Formal" data-i18n-attr="title:occ.formal.tip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 8.2 8 12 20l3.8-12z"/><path d="M6.5 4.5 3.5 6l1.4 5.4L8.2 8zM17.5 4.5 20.5 6l-1.4 5.4L15.8 8z"/></svg>
+              <span data-i18n="occ.formal.label">Formal</span>
+            </button>
+            <button class="occasion" type="button" role="radio" data-occasion="interview" aria-checked="false" title="Interview" data-i18n-attr="title:occ.interview.tip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>
+              <span data-i18n="occ.interview.label">Interview</span>
+            </button>
+            <button class="occasion" type="button" role="radio" data-occasion="other" aria-checked="false" title="Something else" data-i18n-attr="title:occ.other.tip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></svg>
+              <span data-i18n="occ.other.label">Other</span>
+            </button>
+          </div>
+          <input class="input occasionCustom" id="occasionCustom" type="text" maxlength="80" placeholder="e.g. Beach wedding, church service, night out…" hidden data-i18n-attr="placeholder:setup.customPh">
+
+          <div class="weatherRow">
+            <div class="wIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4 7 7M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+            </div>
+            <div class="wText">
+              <b id="weatherTitle" data-i18n="weather.title">Weather</b>
+              <span id="weatherKicker" data-i18n="weather.kickerUnset">Add it and StyleCheck checks warmth too</span>
+            </div>
+            <div class="wInputs">
+              <input id="weatherTemp" type="number" inputmode="decimal" min="-30" max="55" step="1" aria-label="Temperature in Celsius" placeholder="°C" data-i18n-attr="aria-label:weather.tempAria">
+              <select id="weatherCond" aria-label="Weather conditions" data-i18n-attr="aria-label:weather.condAria">
+                <option value="clear" data-i18n="cond.clear">Clear</option>
+                <option value="cloudy" data-i18n="cond.cloudy">Cloudy</option>
+                <option value="rain" data-i18n="cond.rain">Rain</option>
+                <option value="wind" data-i18n="cond.wind">Windy</option>
+                <option value="snow" data-i18n="cond.snow">Snow</option>
+                <option value="hot" data-i18n="cond.hot">Hot sun</option>
+              </select>
+              <button class="miniAction" id="locateBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>
+                <span data-i18n="weather.detect">Detect</span>
+              </button>
+            </div>
+          </div>
+          </div>
+
+          <div class="runRow">
+            <button class="btn primary" id="analyzeBtn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.9 9l5.8 1.9-5.8 1.9L12 18.6 10.1 12.8 4.3 10.9 10.1 9z"/></svg>
+              <span data-i18n="analyze.btn">Analyse this outfit</span>
+            </button>
+          </div>
+          <p class="hintLine" id="analyzeHint" data-i18n="analyze.hint">Feedback covers colour, fit, occasion and coherence — with fixes you can actually make.</p>
+        </section>
+
+        <section class="card feedbackCard" id="feedbackCard" aria-label="Outfit feedback" data-i18n-attr="aria-label:fb.aria">
+          <div class="cardHead">
+            <h2 data-i18n="fb.title">Outfit feedback</h2>
+            <span class="badge" id="fbBadge" data-i18n="fb.noAnalysis">No analysis</span>
+          </div>
+          <p class="fbErr" id="fbError" hidden></p>
+          <div class="fbEmpty" id="fbEmpty">
+            <div class="fbSkel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="fbBody" id="fbBody" hidden>
+            <div class="fbTop">
+              <div class="ring">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#b4573a"/>
+                      <stop offset="60%" stop-color="#a24b2c"/>
+                      <stop offset="100%" stop-color="#d9a15a"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="track" cx="50" cy="50" r="42"/>
+                  <circle class="fill" id="ringFill" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/>
+                </svg>
+                <div class="ringVal"><b id="ratingValue">—</b><span data-i18n="fb.of10">of 10</span></div>
+              </div>
+              <div class="fbVerdict">
+                <b id="verdict">—</b>
+                <p id="styleLine">—</p>
+              </div>
+            </div>
+
+            <div class="occMeter">
+              <div class="occMeterTop">
+                <span id="occMeterLabel" data-i18n="fb.occMatchLabel">Occasion match</span>
+                <b id="occMeterWord">—</b>
+                <span class="pct" id="occMeterPct">0%</span>
+              </div>
+              <div class="occTrack"><i id="occFill"></i></div>
+            </div>
+
+            <section class="fbSection">
+              <h3 data-i18n="fb.secPos">What works</h3>
+              <ul class="posList" id="posList"></ul>
+            </section>
+
+            <section class="fbSection">
+              <h3 data-i18n="fb.secImp">Improvements</h3>
+              <div class="impList" id="impList"></div>
+            </section>
+
+            <section class="fbSection">
+              <h3 data-i18n="fb.secColor">Colour coordination</h3>
+              <div id="colorBox"></div>
+            </section>
+
+            <section class="fbSection">
+              <h3 data-i18n="fb.secFit">Fit &amp; coherence</h3>
+              <div class="noteGrid">
+                <div class="noteBlock"><b data-i18n="fb.fitAssess">Fit assessment</b><p id="fitNotes">—</p></div>
+                <div class="noteBlock"><b data-i18n="fb.coherence">Style coherence</b><p id="coherenceNotes">—</p></div>
+              </div>
+            </section>
+
+            <section class="fbSection" id="garmentSection">
+              <h3 data-i18n="fb.secGarments">What we spotted</h3>
+              <div class="garmentList" id="garmentList"></div>
+            </section>
+
+            <section class="fbSection" id="altSection">
+              <h3 data-i18n="fb.secAlt">Try instead</h3>
+              <ul class="altList" id="altList"></ul>
+            </section>
+
+            <section class="fbSection" id="weatherSection">
+              <h3 data-i18n="fb.secWeather">Weather check</h3>
+              <div class="weatherNote">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15.5a3.5 3.5 0 0 1 .4-7 4.6 4.6 0 0 1 8.8.9 3.6 3.6 0 0 1-.7 7.1zM8 18.5h.01M12 18.5h.01M16 18.5h.01"/></svg>
+                <p id="weatherBox">—</p>
+              </div>
+            </section>
+
+            <div class="fbActions">
+              <button class="btn ghost" id="saveLookBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.6-7.2-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.2 3C19.2 15.4 12 20 12 20z"/></svg>
+                <span data-i18n="fb.saveWardrobe">Save to wardrobe</span>
+              </button>
+              <button class="btn primary" id="newLookBtn" type="button" data-i18n="fb.checkAnother">Check another</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section id="viewCompare" hidden aria-label="Compare two outfits" data-i18n-attr="aria-label:cmp.aria">
+      <div class="checkGrid">
+        <div class="col">
+          <div class="cmpGrid">
+            <section class="card cmpSlot" id="slotA">
+              <div class="cmpStage">
+                <span class="cmpLabel" data-i18n="cmp.optionA">Option A</span>
+                <span class="cmpScore" id="scoreA" hidden>—</span>
+                <img id="shotA" alt="Outfit option A" data-i18n-attr="alt:cmp.altA">
+                <div class="cmpEmpty">
+                  <div class="shotIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8.4h3.1L8.2 5.6h7.6l1.6 2.8h3.1a1.3 1.3 0 0 1 1.3 1.3v8.2a1.3 1.3 0 0 1-1.3 1.3H3.5a1.3 1.3 0 0 1-1.3-1.3V9.7a1.3 1.3 0 0 1 1.3-1.3z"/><circle cx="12" cy="13.6" r="3.3"/></svg></div>
+                  <b data-i18n="cmp.optionA">Option A</b>
+                  <span data-i18n="cmp.fullBody">Full-body photo</span>
+                  <button class="btn ghost" type="button" data-add-slot="A" data-i18n="cmp.addPhoto">Add photo</button>
+                </div>
+                <span class="winnerTag" id="winnerA" hidden data-i18n="cmp.betterMatch">Better match</span>
+              </div>
+            </section>
+            <section class="card cmpSlot" id="slotB">
+              <div class="cmpStage">
+                <span class="cmpLabel" data-i18n="cmp.optionB">Option B</span>
+                <span class="cmpScore" id="scoreB" hidden>—</span>
+                <img id="shotB" alt="Outfit option B" data-i18n-attr="alt:cmp.altB">
+                <div class="cmpEmpty">
+                  <div class="shotIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8.4h3.1L8.2 5.6h7.6l1.6 2.8h3.1a1.3 1.3 0 0 1 1.3 1.3v8.2a1.3 1.3 0 0 1-1.3 1.3H3.5a1.3 1.3 0 0 1-1.3-1.3V9.7a1.3 1.3 0 0 1 1.3-1.3z"/><circle cx="12" cy="13.6" r="3.3"/></svg></div>
+                  <b data-i18n="cmp.optionB">Option B</b>
+                  <span data-i18n="cmp.fullBody">Full-body photo</span>
+                  <button class="btn ghost" type="button" data-add-slot="B" data-i18n="cmp.addPhoto">Add photo</button>
+                </div>
+                <span class="winnerTag" id="winnerB" hidden data-i18n="cmp.betterMatch">Better match</span>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="col">
+          <section class="card setupCard">
+            <div class="setupHead">
+              <h2 data-i18n="cmp.forTitle">Compare for</h2>
+              <span class="lbl" id="cmpOccasionLabel">Casual</span>
+            </div>
+            <div class="occasionGrid" id="cmpOccasionGrid" role="radiogroup" aria-label="Occasion for comparison" data-i18n-attr="aria-label:cmp.occAria">
+              <button class="occasion" type="button" role="radio" data-occasion="casual" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 4 7l2 4 2-1v9h8v-9l2 1 2-4-4.5-2.5A3.4 3.4 0 0 1 12 6.6a3.4 3.4 0 0 1-3.5-2.1z"/></svg><span data-i18n="occ.casual.label">Casual</span></button>
+              <button class="occasion" type="button" role="radio" data-occasion="business" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V5.8a1.3 1.3 0 0 1 1.3-1.3h3.4A1.3 1.3 0 0 1 15 5.8v1.7M3 12.5h18"/></svg><span data-i18n="occ.business.label">Business</span></button>
+              <button class="occasion" type="button" role="radio" data-occasion="date" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.6-7.2-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.2 3C19.2 15.4 12 20 12 20z"/></svg><span data-i18n="occ.date.label">Date</span></button>
+              <button class="occasion" type="button" role="radio" data-occasion="formal" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 8.2 8 12 20l3.8-12z"/><path d="M6.5 4.5 3.5 6l1.4 5.4L8.2 8zM17.5 4.5 20.5 6l-1.4 5.4L15.8 8z"/></svg><span data-i18n="occ.formal.label">Formal</span></button>
+              <button class="occasion" type="button" role="radio" data-occasion="interview" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span data-i18n="occ.interview.label">Interview</span></button>
+              <button class="occasion" type="button" role="radio" data-occasion="other" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></svg><span data-i18n="occ.other.label">Other</span></button>
+            </div>
+            <input class="input occasionCustom" id="cmpOccasionCustom" type="text" maxlength="80" placeholder="e.g. Beach wedding, church service, night out…" hidden data-i18n-attr="placeholder:setup.customPh">
+            <div class="runRow">
+              <button class="btn primary" id="compareBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 8h5M15 8h5"/><path d="M6.5 8 4 12.5h5zM17.5 8 15 12.5h5z"/></svg>
+                <span data-i18n="cmp.compareBtn">Compare the two</span>
+              </button>
+            </div>
+            <p class="hintLine" data-i18n="cmp.hint">Both photos are sent together with the occasion.</p>
+          </section>
+
+          <section class="card">
+            <div class="cardHead">
+              <h2 data-i18n="cmp.recTitle">Recommendation</h2>
+              <span class="badge" id="cmpBadge" data-i18n="cmp.notCompared">Not compared</span>
+            </div>
+            <div class="cmpEmptyState" id="cmpEmpty">
+              <p data-i18n="cmp.emptyDesc">Add two options, then compare for the occasion. You get a winner, the reasoning, per-option scores and what to swap to close the gap.</p>
+            </div>
+            <div class="cmpResult" id="cmpResult" hidden>
+              <div class="cmpVerdict">
+                <span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="5.5"/><path d="M9 9 7 3.5h10L15 9"/><path d="m12 12.6.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg></span>
+                <div>
+                  <b id="cmpWinner">—</b>
+                  <p id="cmpReason">—</p>
+                </div>
+              </div>
+              <div class="scoreBars">
+                <div class="scoreBar a"><span>A</span><div class="scoreTrack"><i id="cmpBarA"></i></div><span id="cmpScoreA">0</span></div>
+                <div class="scoreBar b"><span>B</span><div class="scoreTrack"><i id="cmpBarB"></i></div><span id="cmpScoreB">0</span></div>
+              </div>
+              <div class="cmpHighlights">
+                <div class="cmpHi"><b data-i18n="cmp.optionA">Option A</b><ul id="cmpHiA"></ul></div>
+                <div class="cmpHi"><b data-i18n="cmp.optionB">Option B</b><ul id="cmpHiB"></ul></div>
+              </div>
+              <div class="swapTip">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+                <p id="cmpSwap">—</p>
+              </div>
+              <div class="fbActions">
+                <button class="btn ghost" id="saveWinnerBtn" type="button" data-i18n="cmp.saveWinner">Save winner</button>
+                <button class="btn ghost" id="swapPhotosBtn" type="button" data-i18n="cmp.swap">Swap A / B</button>
+                <button class="btn primary" id="compareAgainBtn" type="button" data-i18n="cmp.again">Compare another</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WARDROBE ============ -->
+    <section id="viewWardrobe" hidden aria-label="Wardrobe and style profile" data-i18n-attr="aria-label:ward.aria">
+      <section class="card profileCard">
+        <div class="profileTop">
+          <h2 data-i18n="ward.profileTitle">Your style profile</h2>
+          <span class="badge" id="profileBadge" data-i18n="profile.learning">Learning</span>
+        </div>
+        <div class="profileBody">
+          <div class="profileGrid">
+            <div class="pStat"><b id="pLooks">0</b><span data-i18n="ward.looksSaved">Looks saved</span></div>
+            <div class="pStat"><b id="pRating">—</b><span data-i18n="ward.avgScore">Average score</span></div>
+            <div class="pStat"><b id="pOccasion">—</b><span data-i18n="ward.strongest">Strongest for</span></div>
+            <div class="pStat"><b id="pHarmony">—</b><span data-i18n="ward.usualHarmony">Usual harmony</span></div>
+          </div>
+          <div class="profileRow"><span data-i18n="ward.colours">Colours</span><div class="colorStack" id="profileColors"></div></div>
+          <div class="profileRow"><span data-i18n="ward.fits">Fits</span><div class="tagRow" id="profileFits"></div></div>
+          <div class="profileRow"><span data-i18n="ward.vibes">Vibes</span><div class="tagRow" id="profileVibes"></div></div>
+          <div class="profileRow"><span data-i18n="ward.learning">Learning</span><p class="hintLine" id="profileNote" style="margin:0;flex:1 1 200px" data-i18n="profile.saveHint">Save outfits you like — StyleCheck reads the patterns back to you.</p></div>
+        </div>
+      </section>
+
+      <div class="wardrobeHead" style="margin-top:18px">
+        <h2 style="font-family:var(--serif);font-size:19px;font-weight:650;letter-spacing:-.02em" data-i18n="ward.history">Wardrobe history</h2>
+        <button class="miniBtn" id="clearWardrobeBtn" type="button" data-i18n="ward.clearAll">Clear all</button>
+      </div>
+      <div class="looksGrid" id="looksGrid"></div>
+      <div class="looksEmpty" id="looksEmpty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+        <b data-i18n="ward.emptyTitle">Nothing saved yet</b>
+        <p data-i18n="ward.emptyDesc">Analyse an outfit and tap “Save to wardrobe”. Liked looks build your style profile.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="footIcons">
+    <button class="footIcon" id="footShare" type="button" aria-label="Share" title="Share" data-i18n-attr="aria-label:nav.share;title:nav.share">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    </button>
+    <button class="footIcon" id="contactBtn" type="button" data-contact-open aria-label="Contact" title="Contact" data-i18n-attr="aria-label:nav.contact;title:nav.contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+    </button>
+    <a class="footIcon" href="https://github.com/jctansg" target="_blank" rel="noopener" aria-label="GitHub: jctansg" title="GitHub">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<input type="file" id="uploadInput" accept="image/*" hidden>
+<input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheetBackdrop" data-close-settings></div>
+  <form class="sheetPanel" id="settingsForm" novalidate aria-labelledby="settingsTitle">
+    <div class="sheetHead">
+      <div>
+        <h2 id="settingsTitle" data-i18n="settings.title">AI settings</h2>
+        <p data-i18n="settings.desc">Any OpenAI-compatible chat completions API with vision: OpenAI, OpenRouter, Google, LM Studio, Ollama…</p>
+      </div>
+      <button class="closeBtn" type="button" data-close-settings data-i18n-attr="aria-label:ui.closeSettings" aria-label="Close settings">✕</button>
+    </div>
+    <div class="field" style="margin-top:0">
+      <label for="cfgUrl"><span data-i18n="settings.baseUrl">Base URL</span> <span>https://…</span></label>
+      <input class="input" id="cfgUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1">
+      <p class="hintLine"><span data-i18n="settings.resolved">Resolved endpoint:</span> <code id="cfgResolved">—</code></p>
+    </div>
+    <div class="field">
+      <label for="cfgKey"><span data-i18n="settings.apiKey">API key</span> <span data-i18n="settings.stored">stored in this browser</span></label>
+      <div class="keyRow">
+        <input class="input" id="cfgKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+        <button class="btn ghost sm" id="toggleKey" type="button" data-i18n="settings.show">Show</button>
+      </div>
+      <p class="hintLine" data-i18n="settings.keyHint">Leave blank for local servers that need no auth.</p>
+    </div>
+    <div class="field">
+      <label for="cfgModel"><span data-i18n="settings.model">Model</span> <span data-i18n="settings.vision">vision capable</span></label>
+      <div class="keyRow">
+        <input class="input" id="cfgModel" type="text" autocomplete="off" spellcheck="false" placeholder="gpt-4o-mini">
+        <button class="btn ghost sm" id="fetchModels" type="button" data-i18n="settings.list">List</button>
+      </div>
+      <div class="modelChips" id="modelChips" hidden></div>
+    </div>
+    <div class="field">
+      <label for="cfgTemp"><span data-i18n="settings.temp">Temperature</span> <span id="cfgTempVal">0.3</span></label>
+      <input id="cfgTemp" type="range" min="0" max="1" step="0.1" value="0.3">
+    </div>
+    <div class="sheetFoot">
+      <button class="btn ghost sm" id="testConn" type="button" data-i18n="settings.test">Test connection</button>
+      <button class="btn primary" id="saveSettings" type="submit" data-i18n="settings.save">Save</button>
+      <p class="testResult" id="testResult"></p>
+    </div>
+    <p class="privacy"><b data-i18n="settings.privacyB">Private by default.</b> <span data-i18n="settings.privacyD">No backend, no analytics. Your key stays in this browser; photos go only to the endpoint you enter, when you press Analyse. Saved looks are kept on this device.</span></p>
+  </form>
+</div>
+
+
+<!-- ============================ CONTACT ============================ -->
+<div class="sheet" id="contactSheet" hidden>
+  <div class="sheetBackdrop" data-close-contact></div>
+  <div class="sheetPanel contactPanel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="sheetHead">
+      <div>
+        <h2 id="contactTitle" data-i18n="contact.title">Contact</h2>
+        <p data-i18n="contact.desc">Questions, feedback, or bug reports — we read every message.</p>
+      </div>
+      <button class="closeBtn" type="button" data-close-contact data-i18n-attr="aria-label:ui.close" aria-label="Close">✕</button>
+    </div>
+    <form id="contactForm" novalidate>
+      <label class="cField"><span data-i18n="contact.name">Name</span>
+        <input class="input" id="cfName" name="name" type="text" required maxlength="100" autocomplete="name">
+      </label>
+      <label class="cField"><span data-i18n="contact.email">Email</span>
+        <input class="input" id="cfEmail" name="email" type="email" required maxlength="200" autocomplete="email">
+      </label>
+      <label class="cField"><span data-i18n="contact.message">Message</span>
+        <textarea class="input" id="cfMessage" name="message" rows="5" required minlength="10" maxlength="5000"></textarea>
+      </label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary cSend" id="cfSend" type="submit"><span data-i18n="contact.send">Send</span></button>
+      <p class="cStatus" id="contactStatus" role="status" hidden></p>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
