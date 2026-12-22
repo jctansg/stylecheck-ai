@@ -803,4 +803,3 @@ input[type="range"]{width:100%;accent-color:var(--accent)}
   .lang-btn .lang-code{display:inline}
   .lang-btn .chev{right:8px;width:11px;height:11px}
 }
-@media (max-width:380px){

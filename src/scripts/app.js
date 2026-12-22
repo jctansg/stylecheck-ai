@@ -1,7 +1,7 @@
 
-import { t, applyStaticI18n } from './i18n.js';
+import { t } from '../lib/i18n.js';
 
-const LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+const LANG = (document.documentElement.dataset.lang || document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
 
 'use strict';
 /* ------------------------------------------------------------------ *
@@ -1959,10 +1959,10 @@ function wireChrome(){
   const langItems = Array.from(langMenu.querySelectorAll('li'));
   const langFull = langBtn.querySelector('.lang-full');
   const langCode = langBtn.querySelector('.lang-code');
-  const curFile = location.pathname.split('/').pop() || 'index.html';
+  const curLang = document.documentElement.dataset.lang || 'en';
   const markLang = () => {
     langItems.forEach(li => {
-      const on = li.dataset.value === curFile;
+      const on = li.dataset.lang === curLang;
       li.setAttribute('aria-selected', on ? 'true' : 'false');
       if(on){ langFull.textContent = li.dataset.full; langCode.textContent = li.dataset.code; }
     });
@@ -2005,4 +2005,3 @@ function init(){
 
 init();
 
-applyStaticI18n();
